@@ -1,0 +1,39 @@
+Explanation of RBAC (Role-Based Access Control) Design
+
+1. Purpose
+   - To ensure that users only have access to resources and actions appropriate to their role.
+   - Prevents unauthorized operations, such as viewers deleting documents or editors managing users.
+
+2. Roles
+   - Admin: Full control over the system.
+       - Can upload and delete documents.
+       - Can manage users and assign roles.
+   - Editor: Limited administrative access.
+       - Can upload documents and edit metadata.
+       - Cannot delete documents or manage users.
+   - Viewer: Read-only access.
+       - Can view and download documents only.
+
+3. Backend Implementation
+   - RBAC enforced using custom middleware in FastAPI.
+   - Middleware checks JWT token for user roles before processing each request.
+   - Access is granted or denied based on role and endpoint permissions.
+
+4. Frontend Implementation
+   - Roles are decoded from JWT token and stored in React AuthContext.
+   - Conditional rendering of UI elements based on roles.
+       - Example: Upload button shown only for editors and admins.
+       - Delete button shown only for admins.
+   - Protects users from performing unauthorized actions on the client-side, while backend validates permissions as final check.
+
+5. Security Considerations
+   - JWT tokens are stored in memory (not localStorage) to reduce security risks.
+   - All role checks are enforced on the backend regardless of frontend checks.
+   - Ensures that no user can bypass RBAC by manipulating the frontend.
+
+6. Design Benefits
+   - Modular: Easy to add new roles or change permissions.
+   - Secure: Backend validation prevents unauthorized access.
+   - User-friendly: Frontend hides unavailable actions, reducing confusion.
+
+Overall, the RBAC design combines **security, maintainability, and user experience**, ensuring that each user interacts with the system strictly according to their assigned role.

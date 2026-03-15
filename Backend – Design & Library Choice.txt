@@ -1,0 +1,42 @@
+Backend Design Choices and Library Selection
+
+1. Framework: FastAPI
+   - Chosen for its speed, simplicity, and modern async support.
+   - Built-in automatic Swagger documentation.
+   - Easy integration with JWT authentication and dependencies.
+
+2. Database: PostgreSQL
+   - Relational database with strong support for structured data.
+   - Chosen for storing users, roles, documents, and document metadata efficiently.
+   - Scales well if the system grows.
+
+3. ORM: SQLAlchemy
+   - Provides clear models and relationships (User, Role, Document, DocumentMeta).
+   - Supports PostgreSQL and makes queries readable and maintainable.
+
+4. Authentication: JWT (Python-JOSE / PyJWT)
+   - Stateless authentication mechanism, safe and efficient.
+   - Token-based system integrates easily with frontend and RBAC middleware.
+
+5. Password Hashing: Passlib (bcrypt)
+   - Ensures secure password storage.
+   - Industry standard for hashing and security.
+
+6. PDF Processing: PyMuPDF
+   - Lightweight and fast library for extracting metadata and text from PDFs.
+   - Chosen for Question 1 assignment to extract title, author, pages, and excerpt.
+
+7. Project Structure
+   - Separation of concerns: routes, models, schemas, dependencies, and utils.
+   - Makes code modular, easier to maintain and extend.
+
+8. Role-Based Access Control (RBAC)
+   - Implemented as custom middleware.
+   - Checks JWT token for user roles and grants/denies access per endpoint.
+   - Ensures secure role-based permissions.
+
+9. Alembic
+   - Database migration tool.
+   - Tracks schema changes, ensures consistency across environments.
+
+Overall, the design prioritizes modularity, security, and clarity, while the libraries chosen are widely used and well-supported in the Python ecosystem.
